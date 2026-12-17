@@ -17,9 +17,20 @@ const manrope = Manrope({
   display: "swap",
 });
 
-// Set NEXT_PUBLIC_SITE_URL to the live domain (e.g. https://iqra-pharmacy.com)
-// so social-share previews and canonical links use absolute URLs.
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+// Absolute base URL for link previews (WhatsApp, Facebook, LinkedIn…) and
+// canonical links. Share-preview bots can't reach "localhost", so on Vercel we
+// fall back to the deployment's own domain automatically.
+//   1. NEXT_PUBLIC_SITE_URL — set this when you add a custom domain
+//   2. VERCEL_PROJECT_PRODUCTION_URL — Vercel's production domain (auto)
+//   3. VERCEL_URL — the current deployment's URL, e.g. previews (auto)
+//   4. localhost for local development
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : "http://localhost:3000");
 
 const description =
   "Iqra, PharmD, is a licensed pharmacist offering patient-centred pharmacy care — prescriptions, medication reviews, immunizations and consultations — alongside marketing services for healthcare and small-business brands.";
