@@ -22,6 +22,13 @@ export default function OpengraphImage() {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 28 }}>
+          <svg width="92" height="92" viewBox="0 0 32 32">
+            <rect width="32" height="32" rx="7" fill="#1F4B43" />
+            <rect x="12.5" y="7" width="4" height="18" fill="#FBFAF6" />
+            <rect x="9.5" y="7" width="10" height="2.2" rx="0.4" fill="#FBFAF6" />
+            <rect x="9.5" y="22.8" width="10" height="2.2" rx="0.4" fill="#FBFAF6" />
+            <circle cx="23" cy="23.4" r="2.3" fill="#D98C3D" />
+          </svg>
           <div style={{ fontSize: 60, letterSpacing: "0.2em", display: "flex", color: "#122A25" }}>
             IQRA<span style={{ color: "#D98C3D", marginLeft: -8 }}>.</span>
           </div>
